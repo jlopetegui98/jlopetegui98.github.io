@@ -301,6 +301,47 @@
           </p>
         </article>
 
+        <!-- ─── RoboProgress ─── -->
+        <article class="pub">
+          <h3 class="pub-title">RoboProgress: Dense Reward Prediction with Spatio-Temporal Reasoning</h3>
+          <div class="pub-preview">
+            <img src="assets/img/roboprogress-teaser.jpg" alt="RoboProgress overview: the RoboProgBench data with synthesized failures (left), the reward model that locates the object, zooms in and identifies the subtask before estimating progress (centre), and results on progress estimation, failure detection and policy learning (right)" />
+          </div>
+          <div class="pub-body">
+            <p class="pub-tldr">
+              A vision-language <strong>reward model</strong> that grounds each frame in objects and subtask before
+              estimating task progress. State of the art on out-of-distribution progress estimation and failure
+              detection.
+            </p>
+            <p class="pub-authors">Paul Pacaud, Moritz B&ouml;hle, Juliette Marrie, <strong>Javier Alejandro Lopetegui Gonzalez</strong>, Cordelia Schmid, Shizhe Chen</p>
+            <p class="pub-venue">Preprint, 2026</p>
+            <p class="pub-links">
+              <a href="https://arxiv.org/abs/2612.10013" target="_blank" rel="noopener">arXiv</a>
+              <span class="sep">/</span>
+              <a href="https://www.di.ens.fr/willow/research/roboprogress/" target="_blank" rel="noopener">Project page</a>
+              <span class="sep">/</span>
+              <a href="https://github.com/paulpacaud/roboprogress" target="_blank" rel="noopener">Code</a>
+              <span class="sep">/</span>
+              <a href="https://www.di.ens.fr/willow/research/roboprogress/#bibtex" target="_blank" rel="noopener">BibTeX</a>
+              <span class="sep">/</span>
+              <button type="button" class="pub-link" data-toggle="abs-roboprogress" aria-controls="abs-roboprogress" aria-expanded="false">Abstract</button>
+            </p>
+          </div>
+          <p class="pub-abstract" id="abs-roboprogress" hidden>
+            Robotic reward models give fine-grained feedback for policy learning by estimating task progress from
+            visual observations, but existing training datasets contain few failures, and reward models can overlook
+            subtle, task-critical differences in object state. <strong>RoboProgress</strong> is a vision-language
+            reward model with coarse-to-fine visual grounding: it first localizes the relevant objects and zooms in
+            on their state while keeping the scene context, then identifies the current subtask, and these grounded
+            cues drive frame-level progress estimation. <strong>RoboProgBench</strong> provides dense progress,
+            subtask and object annotations on simulated and real-world trajectories: an 80k-trajectory training
+            split, with simulated failures generated automatically, and 1k manually annotated out-of-distribution
+            trajectories for evaluation. RoboProgress achieves state-of-the-art results on out-of-distribution
+            progress estimation and failure detection, and improves online reinforcement learning and data filtering
+            for policy learning in simulation and on real robots.
+          </p>
+        </article>
+
         <!-- ─── SA-WAM ─── -->
         <article class="pub">
           <h3 class="pub-title">Spatially Aware World Action Model via Geometric Latent Diffusion</h3>
