@@ -26,6 +26,18 @@
   window.addEventListener("scroll", onScroll, { passive: true });
   onScroll();
 
+  /* ------------------------------------------------- abstract toggles -- */
+  Array.prototype.forEach.call(document.querySelectorAll("[data-toggle]"), function (btn) {
+    var target = document.getElementById(btn.getAttribute("data-toggle"));
+    if (!target) return;
+    btn.addEventListener("click", function () {
+      var open = target.hasAttribute("hidden");
+      if (open) target.removeAttribute("hidden"); else target.setAttribute("hidden", "");
+      btn.setAttribute("aria-expanded", String(open));
+      btn.classList.toggle("is-open", open);
+    });
+  });
+
   /* ---------------------------------------------------- mobile nav menu -- */
   var navToggle = document.getElementById("nav-toggle");
   var navLinks = document.getElementById("nav-links");
