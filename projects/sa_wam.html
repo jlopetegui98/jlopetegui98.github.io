@@ -20,7 +20,7 @@
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.7.2/css/all.min.css" />
 
   <link rel="stylesheet" href="../assets/css/style.css?v=2" />
-  <link rel="stylesheet" href="../assets/css/project.css?v=5" />
+  <link rel="stylesheet" href="../assets/css/project.css?v=6" />
 
   <script>
     (function () {
@@ -56,37 +56,27 @@
           <a href="https://cordeliaschmid.github.io/" target="_blank" rel="noopener">Cordelia Schmid</a>
         </p>
         <p class="paper-affil">Inria, École normale supérieure, CNRS, PSL Research University</p>
+        <p class="paper-venue">
+          <span class="venue">RoboPAD Workshop, NeurIPS 2026</span>
+          <span class="venue-tag">Oral presentation</span>
+        </p>
 
         <p class="paper-links">
           <a href="https://arxiv.org/abs/2609.02531" target="_blank" rel="noopener" class="btn btn-lg"><i class="fa-regular fa-file-pdf"></i> Paper</a>
           <a href="https://github.com/jlopetegui98/sa-wam" target="_blank" rel="noopener" class="btn btn-lg"><i class="fa-brands fa-github"></i> Code</a>
+          <a href="#video" class="btn btn-lg"><i class="fa-solid fa-circle-play"></i> Video</a>
           <a href="#bibtex" class="btn btn-lg"><i class="fa-solid fa-quote-right"></i> BibTeX</a>
         </p>
       </div>
     </section>
 
-    <!-- ══════════════════════════════ ABSTRACT ══════════════════════════════ -->
-    <section id="abstract">
+    <!-- ══════════════════════════════ VIDEO ══════════════════════════════ -->
+    <section id="video">
       <div class="container">
-        <h2 class="section-title">Abstract</h2>
-        <div class="prose">
-          <p>
-            World Action Models (WAMs) leverage the capabilities of large-scale pretrained video diffusion models
-            to jointly predict future observations and actions, inheriting rich visual and physical priors from
-            internet-scale video. This has made them a promising paradigm for robot policy learning, yet the
-            prevailing models operate exclusively on RGB observations and do not leverage 3D information. To bridge
-            this gap, we introduce a <strong>Spatially Aware World Action Model (SA-WAM)</strong>, which repurposes a
-            pretrained video model for joint action, RGB and depth prediction, enabling 3D-aware world modeling and
-            action prediction within a single diffusion backbone. We use a nonlinear encoding that maps the unbounded
-            depth signal into the bounded input domain expected by the frozen VAE tokenizer. This allows us to reuse
-            the encoder without 3D-specific fine-tuning, incorporating geometric information without sacrificing the
-            pretrained priors. SA-WAM achieves state-of-the-art results on the RoboCasa and LIBERO-Plus benchmarks,
-            while simultaneously improving future-state predictions. Furthermore, SA-WAM outperforms strong baselines
-            in real world evaluation using a UR5 robotic arm, with strong gains in randomized environments. We analyze
-            the correlation between world model prediction quality and rollout success, providing insights into WAM
-            performance and avenues for its improvement.
-          </p>
-        </div>
+        <h2 class="section-title">Video</h2>
+        <!-- the narrated video with captions, 1080p H.264 (21 MB) -->
+        <video class="vid" src="../assets/video/sawam/sa_wam.mp4" poster="../assets/video/sawam/sa_wam_poster.jpg"
+               controls playsinline preload="metadata"></video>
       </div>
     </section>
 
@@ -159,47 +149,52 @@
           Weighted-average success rate (%) on LIBERO-Plus under zero-shot transfer — trained only on the original
           LIBERO demonstrations, with no adaptation to the seven perturbation axes.
         </p>
-        <div class="table-wrap">
-          <table class="results">
-            <thead>
-              <tr><th>Method</th><th>Avg. SR (%)</th></tr>
-            </thead>
-            <tbody>
-              <tr><td>π<sub>0</sub></td><td>53.6</td></tr>
-              <tr><td>π<sub>0</sub>-FAST</td><td>61.6</td></tr>
-              <tr><td>OpenVLA-OFT</td><td>69.6</td></tr>
-              <tr><td>RIPT-VLA</td><td>68.4</td></tr>
-              <tr><td>π<sub>0.5</sub></td><td>84.6</td></tr>
-              <tr><td>HoloBrain-0-GD</td><td>74.0</td></tr>
-              <tr><td>ABot-M0</td><td>80.5</td></tr>
-              <tr><td>Fast-WAM</td><td>50.0</td></tr>
-              <tr><td>Cosmos-Policy</td><td>81.4</td></tr>
-              <tr class="ours"><td><strong>SA-WAM (ours)</strong></td><td class="best">86.6</td></tr>
-            </tbody>
-          </table>
-        </div>
+        <figure class="fig fig-plot">
+          <img src="../assets/img/sawam/libero_plus.png" alt="LIBERO-Plus weighted-average success rate (%): SA-WAM 86.6, π0.5 84.6, Cosmos-Policy 81.4, ABot-M0 80.5, HoloBrain-0-GD 74.0, OpenVLA-OFT 69.6, RIPT-VLA 68.4, π0-FAST 61.6, π0 53.6, Fast-WAM 50.0." />
+        </figure>
         <p class="note">
           SA-WAM also reaches 98.4&nbsp;% average success on standard LIBERO, on par with the strongest policies on
           this largely saturated benchmark.
         </p>
 
         <h3 class="sub-title">Real-world UR5</h3>
-        <div class="fig-pair">
-          <figure class="fig">
-            <img src="../assets/img/sawam/ur5_clean.png" alt="Task-completion scores on the real UR5 arm, clean environments" />
-            <figcaption>(a) Clean environments</figcaption>
-          </figure>
-          <figure class="fig">
-            <img src="../assets/img/sawam/ur5_randomized.png" alt="Task-completion scores on the real UR5 arm, randomized environments" />
-            <figcaption>(b) Randomized environments</figcaption>
-          </figure>
+        <p class="table-caption">
+          Four task categories on a real UR5 arm, 20 demonstrations per task, 10 clean and 10 randomized trials per
+          category. Solid bars are full task success, the hatched part is the partial completion score.
+        </p>
+        <figure class="fig fig-chart">
+          <img src="../assets/img/sawam/ur5.png" alt="UR5 success rates per task category. Clean environments, mean full success (partial score): π0 12.5 (21.3), Cosmos-Policy 60.0 (75.0), SA-WAM 87.5 (90.0). Randomized environments: 5.0 (11.3), 32.5 (48.8), 62.5 (77.5)." />
+        </figure>
+        <div class="table-wrap table-gap">
+          <table class="results grouped">
+            <thead>
+              <tr>
+                <th rowspan="2">Category</th>
+                <th colspan="2" class="grp">π<sub>0</sub></th>
+                <th colspan="2" class="grp">Cosmos-Policy</th>
+                <th colspan="2" class="grp ours-h">SA-WAM (ours)</th>
+              </tr>
+              <tr>
+                <th>Clean</th><th>Randomized</th><th>Clean</th><th>Randomized</th><th>Clean</th><th>Randomized</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>put-in-plates</td><td>0.0 <span class="pm">(10.0)</span></td><td>0.0 <span class="pm">(5.0)</span></td><td>50.0 <span class="pm">(70.0)</span></td><td>20.0 <span class="pm">(35.0)</span></td><td>90.0 <span class="pm">(90.0)</span></td><td>50.0 <span class="pm">(65.0)</span></td></tr>
+              <tr><td>put-in-box</td><td>20.0 <span class="pm">(30.0)</span></td><td>10.0 <span class="pm">(20.0)</span></td><td>60.0 <span class="pm">(80.0)</span></td><td>20.0 <span class="pm">(45.0)</span></td><td>100.0 <span class="pm">(100.0)</span></td><td>60.0 <span class="pm">(80.0)</span></td></tr>
+              <tr><td>mug-to-hanger</td><td>20.0 <span class="pm">(20.0)</span></td><td>10.0 <span class="pm">(10.0)</span></td><td>70.0 <span class="pm">(70.0)</span></td><td>50.0 <span class="pm">(50.0)</span></td><td>90.0 <span class="pm">(90.0)</span></td><td>80.0 <span class="pm">(80.0)</span></td></tr>
+              <tr><td>stack-cups</td><td>10.0 <span class="pm">(25.0)</span></td><td>0.0 <span class="pm">(10.0)</span></td><td>60.0 <span class="pm">(80.0)</span></td><td>40.0 <span class="pm">(65.0)</span></td><td>70.0 <span class="pm">(80.0)</span></td><td>60.0 <span class="pm">(85.0)</span></td></tr>
+              <tr class="sum"><td>Average</td><td>12.5 <span class="pm">(21.3)</span></td><td>5.0 <span class="pm">(11.3)</span></td><td>60.0 <span class="pm">(75.0)</span></td><td>32.5 <span class="pm">(48.8)</span></td><td class="best">87.5 <span class="pm">(90.0)</span></td><td class="best">62.5 <span class="pm">(77.5)</span></td></tr>
+              <tr class="ours"><td><strong>Overall</strong></td><td colspan="2" class="mid">8.8 <span class="pm">(16.3)</span></td><td colspan="2" class="mid">46.3 <span class="pm">(61.9)</span></td><td colspan="2" class="mid best">75.0 <span class="pm">(83.8)</span></td></tr>
+            </tbody>
+          </table>
         </div>
         <p class="fig-note">
-          <strong>Real-world UR5 results.</strong> Task-completion scores over 10 trials per category for
-          π<sub>0</sub>, Cosmos-Policy and SA-WAM. SA-WAM reaches an aggregate completion score of 90.0&nbsp;% in
-          the clean setting against 75.0&nbsp;% for Cosmos-Policy, and retains 77.5&nbsp;% under randomization
-          where Cosmos-Policy drops to 48.8&nbsp;% — consistent with depth providing a complementary spatial cue
-          in the presence of visually confusing distractors.
+          <strong>Real-world UR5 results.</strong> Full task success (%), with the partial completion score in
+          parentheses, for π<sub>0</sub>, Cosmos-Policy and SA-WAM. In clean scenes SA-WAM reaches 87.5&nbsp;% full
+          success (90.0&nbsp;% partial score) against 60.0&nbsp;% (75.0&nbsp;%) for Cosmos-Policy. Under
+          randomization it keeps 62.5&nbsp;% (77.5&nbsp;%) where Cosmos-Policy drops to 32.5&nbsp;% (48.8&nbsp;%),
+          consistent with depth providing a complementary spatial cue in the presence of visually confusing
+          distractors.
         </p>
       </div>
     </section>
@@ -210,29 +205,64 @@
         <h2 class="section-title">Qualitative results</h2>
 
         <h3 class="sub-title">RoboCasa</h3>
-        <figure class="fig fig-portrait">
-          <img src="../assets/img/sawam/qual_robocasa.jpg" alt="RoboCasa pick-and-place rollouts and predictions for Cosmos-Policy and SA-WAM" />
+        <figure class="fig">
+          <div class="simcard" data-sync>
+            <div class="sim-hd"><span class="ours-c">SA-WAM</span><span></span><span>Cosmos-Policy</span></div>
+            <div class="sim-lab"><span>simulator rollout</span><span>RGB prediction</span><span>depth prediction</span></div>
+            <video src="../assets/video/sawam/sim.mp4" poster="../assets/video/sawam/sim.jpg" muted playsinline preload="metadata" aria-label="RoboCasa pick-and-place: simulator rollout, predicted RGB frames and predicted depth for SA-WAM; simulator rollout and predicted RGB frames for Cosmos-Policy."></video>
+          </div>
           <figcaption>
-            <strong>Pick the condiment bottle from the counter and place it in the sink.</strong> The upper block
-            shows Cosmos-Policy and the lower one SA-WAM, with predictions compared against their corresponding
-            simulator rollouts; for SA-WAM we also show depth predictions. Red boxes mark rollout inconsistencies,
-            the green box task completion.
+            <strong>Pick the condiment bottle from the counter and place it in the sink.</strong> The same episode
+            for both models: the simulator rollout on top, the predicted future RGB frames below and, for SA-WAM,
+            the predicted depth. In the red box the Cosmos-Policy prediction shows the bottle in the gripper while
+            the grasp failed in the rollout; in the green box the SA-WAM prediction stays consistent with what
+            happens.
           </figcaption>
         </figure>
 
         <h3 class="sub-title">Real-world UR5, randomized environments</h3>
         <p class="table-caption">
-          Two manipulation examples under domain randomization where SA-WAM reaches task completion while
-          Cosmos-Policy fails to disambiguate colour distractors. Rollout errors are highlighted with red squares,
-          task completion with green squares.
+          Three manipulation examples under domain randomization, with strong visual distractors. Task or subtask
+          completion is outlined in green, failure modes in red.
         </p>
-        <figure class="fig fig-qual">
-          <img src="../assets/img/sawam/qual_ur5_mug.jpg" alt="UR5 randomized example: take the pink mug and put it on the middle part of the hanger" />
-          <figcaption>(a) <code>take the pink mug and put it on the middle part of the hanger</code></figcaption>
+        <figure class="fig fig-clips">
+          <div class="vpair" data-sync>
+            <div>
+              <video src="../assets/video/sawam/rw1_cp.mp4" poster="../assets/video/sawam/rw1_cp.jpg" muted playsinline preload="metadata" aria-label="Cosmos-Policy rollout: take the pink mug and put it on the middle part of the hanger"></video>
+              <p class="vcap bad">Cosmos-Policy (failure)</p>
+            </div>
+            <div>
+              <video src="../assets/video/sawam/rw1_sawam.mp4" poster="../assets/video/sawam/rw1_sawam.jpg" muted playsinline preload="metadata" aria-label="SA-WAM rollout: take the pink mug and put it on the middle part of the hanger"></video>
+              <p class="vcap good">SA-WAM (success)</p>
+            </div>
+          </div>
+          <figcaption>(a) <code>take the pink mug and put it on the middle part of the hanger</code><br />Both models grasp the mug, but Cosmos-Policy fails at locating the final target.</figcaption>
         </figure>
-        <figure class="fig fig-qual">
-          <img src="../assets/img/sawam/qual_ur5_grapes.jpg" alt="UR5 randomized example: put the grapes in the yellow plate, then put the banana in the pink plate" />
-          <figcaption>(b) <code>put the grapes in the yellow plate, then put the banana in the pink plate</code></figcaption>
+        <figure class="fig fig-clips">
+          <div class="vpair" data-sync>
+            <div>
+              <video src="../assets/video/sawam/rw2_cp.mp4" poster="../assets/video/sawam/rw2_cp.jpg" muted playsinline preload="metadata" aria-label="Cosmos-Policy rollout: put the grapes in the yellow plate, then put the banana in the pink plate"></video>
+              <p class="vcap bad">Cosmos-Policy (failure)</p>
+            </div>
+            <div>
+              <video src="../assets/video/sawam/rw2_sawam.mp4" poster="../assets/video/sawam/rw2_sawam.jpg" muted playsinline preload="metadata" aria-label="SA-WAM rollout: put the grapes in the yellow plate, then put the banana in the pink plate"></video>
+              <p class="vcap good">SA-WAM (success)</p>
+            </div>
+          </div>
+          <figcaption>(b) <code>put the grapes in the yellow plate, then put the banana in the pink plate</code><br />Cosmos-Policy fails at finishing the first sub-goal while SA-WAM achieves full completion.</figcaption>
+        </figure>
+        <figure class="fig fig-clips">
+          <div class="vpair" data-sync>
+            <div>
+              <video src="../assets/video/sawam/rw3_cp.mp4" poster="../assets/video/sawam/rw3_cp.jpg" muted playsinline preload="metadata" aria-label="Cosmos-Policy rollout: put the tuna can in the box, then put the yellow corn into the box"></video>
+              <p class="vcap bad">Cosmos-Policy (failure)</p>
+            </div>
+            <div>
+              <video src="../assets/video/sawam/rw3_sawam.mp4" poster="../assets/video/sawam/rw3_sawam.jpg" muted playsinline preload="metadata" aria-label="SA-WAM rollout: put the tuna can in the box, then put the yellow corn into the box"></video>
+              <p class="vcap part">SA-WAM (partial success)</p>
+            </div>
+          </div>
+          <figcaption>(c) <code>put the tuna can in the box, then put the yellow corn into the box</code><br />SA-WAM puts the can in the box while Cosmos-Policy fails to grasp it; both then fail to grasp the yellow corn.</figcaption>
         </figure>
       </div>
     </section>
@@ -278,5 +308,6 @@
   </footer>
 
   <script src="../assets/js/main.js?v=2"></script>
+  <script src="../assets/js/project.js?v=1"></script>
 </body>
 </html>
