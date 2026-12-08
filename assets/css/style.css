@@ -291,12 +291,14 @@ section {
 .news-text { font-size: 0.97rem; }
 
 /* -------------------------------------------------------- publications -- */
+/* One entry: the title across the top, a small picture on the left and the text
+   (summary, authors, venue, links) beside it. */
 .pub {
   display: grid;
-  grid-template-columns: 290px 1fr;   /* the figure is about as tall as the text next to it */
-  gap: 8px 22px;
-  align-items: center;
-  padding: 16px 18px;
+  grid-template-columns: 300px 1fr;
+  gap: 10px 22px;
+  align-items: start;
+  padding: 15px 20px 17px;
   margin-bottom: 14px;
   border: 1px solid var(--border);
   border-radius: 12px;
@@ -305,9 +307,14 @@ section {
 }
 .pub:hover { box-shadow: var(--shadow-hover); transform: translateY(-2px); }
 
+.pub-title {
+  grid-column: 1 / -1;
+  margin: 0;
+  font-size: 1.13rem;
+  line-height: 1.35;
+}
 
-/* The figure spans the full width of the left column, flush with the top of
-   the entry — no inset panel around it. */
+/* the picture sits in the middle of the text beside it */
 .pub-preview { align-self: center; }
 
 .pub-preview img {
@@ -318,24 +325,22 @@ section {
   background: #fff;
 }
 
-/* PACE-GRPO: the three panels of the method figure, one under the other, animated
-   (assets/js/anims.js). They are drawn dark on white, so the panel stays white in
-   the dark theme, like the figures that are images. */
-.pub-anims {
+/* PACE-GRPO: a picture and an animated figure side by side in one white panel
+   (assets/js/anims.js plays the figure). Both are drawn on white, so the panel
+   stays white in the dark theme, like the pictures. The two columns follow the
+   aspect ratios of the two parts, so they come out equally tall. */
+.pub-duo {
+  display: grid;
+  grid-template-columns: 1.178fr 1.733fr;
+  gap: 8px;
+  align-items: center;
+  padding: 7px 8px;
   border: 1px solid var(--border);
   border-radius: 8px;
   background: #fff;
 }
-.pub-anim { margin: 0; padding: 7px 10px 8px; }
-.pub-anim + .pub-anim { border-top: 1px solid #e3e6eb; }
-.pub-anim figcaption {
-  margin: 0 0 4px;
-  font-size: 0.72rem;
-  line-height: 1.3;
-  color: #767d8a;
-}
-.pub-anim figcaption b { font-weight: 600; color: #15171c; }
-.pub-anim .vanim { display: block; width: 100%; height: auto; overflow: visible; }
+.pub-duo img { border: 0; border-radius: 0; }
+.pub-duo .vanim { display: block; width: 100%; height: auto; overflow: visible; }
 
 .pub-preview--text {
   display: grid;
@@ -351,33 +356,28 @@ section {
   line-height: 1.35;
 }
 
-.pub-title {
-  font-size: 1.06rem;
-  line-height: 1.35;
-  margin-bottom: 4px;
+.pub-tldr {
+  margin: 0 0 7px;
+  font-size: 0.9rem;
+  line-height: 1.5;
+  color: var(--text);
 }
 .pub-authors {
   margin: 0 0 2px;
-  font-size: 0.92rem;
+  font-size: 0.9rem;
   line-height: 1.5;
   color: var(--text);
 }
 .pub-venue {
-  margin: 0 0 7px;
-  font-size: 0.88rem;
+  margin: 0 0 5px;
+  font-size: 0.9rem;
   font-style: italic;
   color: var(--text-muted);
 }
-/* one or two sentences under the venue; the full abstract opens below the whole entry */
-.pub-tldr {
-  margin: 0 0 10px;
-  font-size: 0.9rem;
-  line-height: 1.5;
-  color: var(--text-muted);
-}
+/* the full abstract opens under the whole entry */
 .pub-abstract {
   grid-column: 1 / -1;
-  margin: 6px 0 0;
+  margin: 4px 0 0;
   padding-top: 12px;
   border-top: 1px dashed var(--border);
   font-size: 0.9rem;
@@ -386,7 +386,18 @@ section {
 }
 .pub-abstract[hidden] { display: none; }
 
-.pub-links { margin: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.pub-links { margin: 0; font-size: 0.9rem; line-height: 1.5; }
+.pub-links .sep { margin: 0 5px; color: var(--text-muted); }
+/* "Abstract" opens the abstract of the entry: a button that reads as a link */
+.pub-link {
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  color: var(--accent);
+  cursor: pointer;
+}
+.pub-link:hover, .pub-link.is-open { text-decoration: underline; }
 
 .btn {
   display: inline-block;
@@ -404,9 +415,6 @@ section {
   text-decoration: none;
   opacity: 1;
 }
-/* a button that opens the abstract of an entry */
-button.btn { font: inherit; font-size: 0.85rem; line-height: inherit; cursor: pointer; }
-button.btn.is-open { background: var(--accent-soft); color: var(--accent); }
 
 .pub-more {
   margin: 14px 0 0;
@@ -493,9 +501,8 @@ button.btn.is-open { background: var(--accent-soft); color: var(--accent); }
   }
   .hero-name { font-size: 2.05rem; }
 
-  .pub { grid-template-columns: 1fr; gap: 16px; }
-  .pub-preview { max-width: 320px; }
-  .pub-anims { max-width: 460px; }
+  .pub { grid-template-columns: 1fr; gap: 10px; }
+  .pub-preview { max-width: 420px; }
 
   .news-list li { grid-template-columns: 82px 1fr; gap: 12px; }
 
@@ -522,4 +529,5 @@ button.btn.is-open { background: var(--accent-soft); color: var(--accent); }
   text-transform: uppercase;
   vertical-align: 1px;
 }
-.pub-authors .pub-note { color: var(--text-muted); font-size: 0.85rem; white-space: nowrap; }
+/* "* equal contribution", after the venue so that the authors stay on one line */
+.pub-note { color: var(--text-muted); font-size: 0.85rem; font-style: normal; white-space: nowrap; }
